@@ -1,0 +1,347 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Портфоліо Пільова К. В.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: шапка з навігацією зверху, під нею вузька колонка контенту; головна - двоколонкова (ім'я + картка курсанта) */
+:root {
+  --bg: #EDF0F4;
+  --surface: #FFFFFF;
+  --fg: #121C2A;
+  --muted: #52606F;
+  --line: #D3DAE3;
+  --accent: #1C4FD8;
+  --accent-fg: #FFFFFF;
+  --accent-soft: #E1E9FB;
+  --f-display: "Space Grotesk", system-ui, sans-serif;
+  --f-body: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E141D; --surface: #151D29; --fg: #E6EBF2; --muted: #9AA7B8;
+    --line: #263243; --accent: #7FA6FF; --accent-fg: #0E141D; --accent-soft: #1B2740;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E141D; --surface: #151D29; --fg: #E6EBF2; --muted: #9AA7B8;
+  --line: #263243; --accent: #7FA6FF; --accent-fg: #0E141D; --accent-soft: #1B2740;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+
+/* header */
+header { padding-block: 20px 0; }
+.bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; padding-bottom: 16px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--fg); min-width: 0; }
+.mono-mark {
+  font-family: var(--f-mono); font-weight: 500; font-size: 15px;
+  width: 40px; height: 40px; display: grid; place-items: center;
+  background: var(--fg); color: var(--bg); border-radius: 6px; flex: none;
+}
+.brand b { font-family: var(--f-display); font-weight: 600; font-size: 17px; display: block; line-height: 1.2; }
+.brand small { font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: block; }
+nav.primary { display: flex; flex-wrap: wrap; gap: 4px; }
+nav.primary a, nav.sub a {
+  text-decoration: none; color: var(--fg); font-weight: 500; font-size: 15px;
+  padding: 8px 14px; border-radius: 6px; border: 1px solid transparent;
+}
+nav.primary a:hover, nav.sub a:hover { background: var(--accent-soft); }
+nav.primary a[aria-current="true"] { background: var(--fg); color: var(--bg); }
+nav.sub {
+  display: flex; flex-wrap: wrap; gap: 4px; align-items: center;
+  padding: 10px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+nav.sub .lbl { font-family: var(--f-mono); font-size: 12px; color: var(--muted); margin-right: 8px; text-transform: uppercase; letter-spacing: .08em; }
+nav.sub a { font-size: 14px; padding: 6px 12px; }
+nav.sub a[aria-current="true"] { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+header .rule { border-bottom: 1px solid var(--line); }
+
+main { padding-top: 40px; }
+.view[hidden] { display: none; }
+.eyebrow { font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin: 0 0 12px; }
+h1, h2, h3 { font-family: var(--f-display); text-wrap: balance; margin: 0; line-height: 1.12; letter-spacing: -0.01em; }
+h1.page { font-size: clamp(30px, 5vw, 44px); font-weight: 700; margin-bottom: 14px; }
+h2 { font-size: 22px; font-weight: 600; margin-bottom: 14px; }
+h3 { font-size: 18px; font-weight: 600; margin-bottom: 8px; }
+p { margin: 0 0 14px; max-width: 65ch; }
+.lead { font-size: 18px; color: var(--muted); max-width: 60ch; }
+
+/* home hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; align-items: start; }
+.prompt { font-family: var(--f-mono); font-size: 14px; color: var(--accent); margin: 0 0 18px; }
+.prompt span { color: var(--muted); }
+.hero h1 { font-size: clamp(34px, 6.4vw, 64px); font-weight: 700; margin-bottom: 20px; }
+.hero h1 em { font-style: normal; color: var(--accent); display: block; }
+.id-card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; min-width: 0; }
+.id-card h2 { font-size: 15px; font-family: var(--f-mono); font-weight: 500; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 16px; }
+dl.facts { margin: 0; display: grid; gap: 0; }
+dl.facts div { display: grid; grid-template-columns: 110px minmax(0, 1fr); gap: 12px; padding: 12px 0; border-top: 1px solid var(--line); }
+dl.facts div:first-of-type { border-top: 0; padding-top: 0; }
+dl.facts dt { font-size: 13px; color: var(--muted); }
+dl.facts dd { margin: 0; font-weight: 500; overflow-wrap: anywhere; }
+dl.facts dd.m { font-family: var(--f-mono); font-size: 14px; }
+
+.section { margin-top: 56px; }
+.grid3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.tile {
+  display: flex; flex-direction: column; gap: 6px; text-decoration: none; color: var(--fg);
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 20px; min-width: 0;
+}
+.tile:hover { border-color: var(--accent); }
+.tile .tag { font-family: var(--f-mono); font-size: 12px; color: var(--accent); letter-spacing: .06em; text-transform: uppercase; }
+.tile b { font-family: var(--f-display); font-size: 20px; font-weight: 600; }
+.tile span.d { color: var(--muted); font-size: 15px; }
+.tile .go { margin-top: auto; padding-top: 10px; color: var(--accent); font-weight: 500; font-size: 14px; }
+
+/* buttons */
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 600; font-size: 15px;
+  background: var(--accent); color: var(--accent-fg); padding: 11px 18px; border-radius: 6px; border: 1px solid var(--accent);
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.ghost { background: transparent; color: var(--accent); }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+
+/* platform pages */
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 24px; margin-top: 24px; min-width: 0; }
+.panel h2 { margin-bottom: 10px; }
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 24px; }
+.cols .panel { margin-top: 0; }
+ul.plain { margin: 0; padding-left: 20px; }
+ul.plain li { margin-bottom: 8px; max-width: 62ch; }
+.handle { font-family: var(--f-mono); font-size: 15px; background: var(--accent-soft); color: var(--accent); padding: 3px 9px; border-radius: 5px; overflow-wrap: anywhere; }
+
+/* table */
+.tbl { overflow-x: auto; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+table { border-collapse: collapse; width: 100%; min-width: 560px; }
+th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+tr:last-child td { border-bottom: 0; }
+td b { font-weight: 600; }
+
+footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; }
+
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  dl.facts div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  main { padding-top: 28px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tile, .btn, nav a { transition: border-color .15s, background .15s, filter .15s; }
+}
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="bar">
+      <a class="brand" href="#home">
+        <span class="mono-mark" aria-hidden="true">ПК</span>
+        <span><b>Пільов Костянтин</b><small>ННІ4-24-302кб</small></span>
+      </a>
+      <nav class="primary" aria-label="Основна навігація">
+        <a href="#home" data-group="home">Головна сторінка</a>
+        <a href="#certificates" data-group="certificates">Сертифікати</a>
+        <a href="#sem5" data-group="sem5">5 семестр</a>
+      </nav>
+    </div>
+    <nav class="sub" id="subnav" aria-label="5 семестр" hidden>
+      <span class="lbl">5 семестр</span>
+      <a href="#tryhackme" data-view="tryhackme">TryHackMe</a>
+      <a href="#hackthebox" data-view="hackthebox">Hack The Box</a>
+      <a href="#cisco" data-view="cisco">Cisco</a>
+    </nav>
+    <div class="rule" id="rule"></div>
+  </header>
+
+  <main>
+    <!-- ГОЛОВНА -->
+    <section class="view" id="v-home">
+      <div class="hero">
+        <div>
+          <p class="prompt">курсант@ННІ4-24-302кб<span>:~$</span> whoami</p>
+          <h1>Пільов <em>Костянтин Віталійович</em></h1>
+          <p class="lead">Курсант групи ННІ4-24-302кб. На сайті зібрано результати практичного навчання за 5 семестр: кімнати TryHackMe, профіль Hack The Box та сертифікати Cisco Networking Academy.</p>
+          <div class="actions">
+            <a class="btn" href="#sem5">Матеріали за 5 семестр</a>
+            <a class="btn ghost" href="#certificates">Сертифікати</a>
+          </div>
+        </div>
+        <aside class="id-card" aria-labelledby="idc">
+          <h2 id="idc">Картка курсанта</h2>
+          <dl class="facts">
+            <div><dt>ПІБ</dt><dd>Пільов Костянтин Віталійович</dd></div>
+            <div><dt>Статус</dt><dd>Курсант</dd></div>
+            <div><dt>Група</dt><dd class="m">ННІ4-24-302кб</dd></div>
+            <div><dt>Поточний етап</dt><dd>5 семестр</dd></div>
+            <div><dt>Платформи</dt><dd>TryHackMe, Hack The Box, Cisco Networking Academy</dd></div>
+          </dl>
+        </aside>
+      </div>
+
+      <div class="section">
+        <h2>Про мене</h2>
+        <p>Мене звати Пільов Костянтин Віталійович, я курсант групи ННІ4-24-302кб. Навчаюся за напрямом кібербезпеки і крок за кроком переходжу від теорії до практики: проходжу кімнати на TryHackMe, тренуюся на Hack The Box та здобуваю сертифікати Cisco Networking Academy.</p>
+        <div class="cols">
+          <div class="panel"><h3>Навчання</h3><p>Курсант групи ННІ4-24-302кб, 5 семестр. Основний напрям: кібербезпека та захист інформації.</p></div>
+          <div class="panel"><h3>Особисті якості</h3><p>Відповідальність, цілеспрямованість і наполегливість у навчанні. Прагну постійно вдосконалювати свої знання та навички.</p></div>
+          <div class="panel"><h3>Навички</h3><p>Аналітичне мислення, уважність до деталей, швидке засвоєння нової інформації. Працюю в команді й самостійно виконую індивідуальні завдання.</p></div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>Профілі на платформах</h2>
+        <div class="grid3">
+          <a class="tile" href="#tryhackme"><span class="tag">Практика</span><b>TryHackMe</b><span class="d">Пройдені кімнати та навчальні шляхи з кібербезпеки.</span><span class="go">Відкрити розділ →</span></a>
+          <a class="tile" href="#hackthebox"><span class="tag">Практика</span><b>Hack The Box</b><span class="d">Профіль учасника, машини та завдання.</span><span class="go">Відкрити розділ →</span></a>
+          <a class="tile" href="#cisco"><span class="tag">Сертифікати</span><b>Cisco</b><span class="d">Бейджі та сертифікати Networking Academy за 5 семестр.</span><span class="go">Відкрити розділ →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- СЕРТИФІКАТИ -->
+    <section class="view" id="v-certificates" hidden>
+      <p class="eyebrow">Сертифікати</p>
+      <h1 class="page">Сертифікати за 5 семестр</h1>
+      <p class="lead">Підтвердження пройденого навчання і місця, де їх можна перевірити.</p>
+      <div class="section" style="margin-top:28px">
+        <div class="tbl">
+          <table>
+            <thead><tr><th>Платформа</th><th>Що підтверджує</th><th>Посилання</th></tr></thead>
+            <tbody>
+              <tr><td><b>Cisco Networking Academy</b></td><td>Бейджі та сертифікати про завершення курсів</td><td><a href="https://www.netacad.com/profile?tab=badges" target="_blank" rel="noopener">Бейджі в профілі</a></td></tr>
+              <tr><td><b>TryHackMe</b></td><td>Пройдені кімнати та навчальні шляхи</td><td><a href="https://tryhackme.com/p/ghjoiutqnmbs?roomsTab=completed-rooms" target="_blank" rel="noopener">Пройдені кімнати</a></td></tr>
+              <tr><td><b>Hack The Box</b></td><td>Результати та активність учасника</td><td><a href="https://profile.hackthebox.com/" target="_blank" rel="noopener">Профіль HTB</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5 СЕМЕСТР -->
+    <section class="view" id="v-sem5" hidden>
+      <p class="eyebrow">Навчальний період</p>
+      <h1 class="page">5 семестр</h1>
+      <p class="lead">Практична робота за семестр поділена на три напрями.</p>
+      <div class="section" style="margin-top:28px">
+        <div class="grid3">
+          <a class="tile" href="#tryhackme"><span class="tag">Практика</span><b>TryHackMe</b><span class="d">Пройдені кімнати у браузерних лабораторіях.</span><span class="go">Перейти →</span></a>
+          <a class="tile" href="#hackthebox"><span class="tag">Практика</span><b>Hack The Box</b><span class="d">Профіль на платформі для тренування пентесту.</span><span class="go">Перейти →</span></a>
+          <a class="tile" href="#cisco"><span class="tag">Сертифікати</span><b>Cisco</b><span class="d">Бейджі курсів Networking Academy.</span><span class="go">Перейти →</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRYHACKME -->
+    <section class="view" id="v-tryhackme" hidden>
+      <p class="eyebrow">5 семестр · Практика</p>
+      <h1 class="page">TryHackMe</h1>
+      <p class="lead">Навчальна платформа, де теорію з кібербезпеки закріплюють у лабораторіях прямо в браузері.</p>
+      <div class="panel">
+        <h2>Профіль курсанта</h2>
+        <p>Нікнейм на платформі: <span class="handle">ghjoiutqnmbs</span></p>
+        <p>Список усіх кімнат, пройдених за семестр, відкривається на вкладці «Completed rooms» у профілі.</p>
+        <div class="actions" style="margin-top:8px">
+          <a class="btn" href="https://tryhackme.com/p/ghjoiutqnmbs?roomsTab=completed-rooms" target="_blank" rel="noopener">Пройдені кімнати ↗</a>
+          <a class="btn ghost" href="https://tryhackme.com/p/ghjoiutqnmbs" target="_blank" rel="noopener">Профіль ↗</a>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h2>Що це за платформа</h2><p>Кімната (room) містить теорію, завдання та віртуальну машину. Кімнати складаються в навчальні шляхи за темами: мережі, веб-безпека, Linux, аналіз інцидентів.</p></div>
+        <div class="panel"><h2>Що показує профіль</h2><ul class="plain"><li>кількість пройдених кімнат</li><li>отримані бейджі</li><li>рівень і ранг на платформі</li></ul></div>
+      </div>
+    </section>
+
+    <!-- HACK THE BOX -->
+    <section class="view" id="v-hackthebox" hidden>
+      <p class="eyebrow">5 семестр · Практика</p>
+      <h1 class="page">Hack The Box</h1>
+      <p class="lead">Платформа для тренування практичних навичок пентесту на віртуальних машинах і завданнях різної складності.</p>
+      <div class="panel">
+        <h2>Профіль курсанта</h2>
+        <p>Публічна сторінка учасника показує ранг, зароблені очки та результати виконаних завдань.</p>
+        <div class="actions" style="margin-top:8px">
+          <a class="btn" href="https://profile.hackthebox.com/" target="_blank" rel="noopener">Профіль Hack The Box ↗</a>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h2>Що це за платформа</h2><p>Учасники беруть віртуальні машини (Machines) та окремі завдання (Challenges), шукають вразливості й здають прапори (flags) для підтвердження результату.</p></div>
+        <div class="panel"><h2>Що показує профіль</h2><ul class="plain"><li>ранг і прогрес на платформі</li><li>зламані машини</li><li>розв'язані челенджі</li></ul></div>
+      </div>
+    </section>
+
+    <!-- CISCO -->
+    <section class="view" id="v-cisco" hidden>
+      <p class="eyebrow">5 семестр · Сертифікати</p>
+      <h1 class="page">Cisco</h1>
+      <p class="lead">Бейджі та сертифікати про завершення курсів Cisco Networking Academy (NetAcad) за 5 семестр.</p>
+      <div class="panel">
+        <h2>Бейджі в профілі NetAcad</h2>
+        <p>Усі отримані бейджі зібрані у вкладці «Badges» особистого профілю. Для відкриття сторінки потрібен вхід в обліковий запис NetAcad.</p>
+        <div class="actions" style="margin-top:8px">
+          <a class="btn" href="https://www.netacad.com/profile?tab=badges" target="_blank" rel="noopener">Відкрити бейджі ↗</a>
+        </div>
+      </div>
+      <div class="cols">
+        <div class="panel"><h2>Про Networking Academy</h2><p>Освітня програма Cisco з мережевих технологій і кібербезпеки. За успішне проходження курсу видається цифровий бейдж із підтвердженням навичок.</p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <span>Пільов Костянтин Віталійович</span>
+    <span>ННІ4-24-302кб</span>
+    <span>5 семестр</span>
+  </footer>
+</div>
+
+<script>
+(function () {
+  var views = ['home', 'certificates', 'sem5', 'tryhackme', 'hackthebox', 'cisco'];
+  var subViews = ['sem5', 'tryhackme', 'hackthebox', 'cisco'];
+  var sub = document.getElementById('subnav');
+  var rule = document.getElementById('rule');
+  function route() {
+    var h = (location.hash || '').replace('#', '');
+    if (views.indexOf(h) === -1) h = 'home';
+    views.forEach(function (v) { document.getElementById('v-' + v).hidden = v !== h; });
+    var group = subViews.indexOf(h) !== -1 ? 'sem5' : h;
+    document.querySelectorAll('nav.primary a').forEach(function (a) {
+      a.setAttribute('aria-current', a.getAttribute('data-group') === group ? 'true' : 'false');
+    });
+    var showSub = subViews.indexOf(h) !== -1;
+    sub.hidden = !showSub;
+    rule.hidden = showSub;
+    sub.querySelectorAll('a').forEach(function (a) {
+      a.setAttribute('aria-current', a.getAttribute('data-view') === h ? 'true' : 'false');
+    });
+    window.scrollTo(0, 0);
+  }
+  window.addEventListener('hashchange', route);
+  route();
+})();
+</script>
+</body>
+</html>
