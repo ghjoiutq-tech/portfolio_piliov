@@ -139,6 +139,7 @@ th, td { text-align: left; padding: 14px 18px; border-bottom: 1px solid var(--li
 th { font-family: var(--f-mono); font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
 tr:last-child td { border-bottom: 0; }
 td b { font-weight: 600; }
+.ok { color: var(--accent); font-weight: 700; }
 
 footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line); font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 6px 20px; }
 
@@ -165,6 +166,7 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
         <a href="#home" data-group="home">Головна сторінка</a>
         <a href="#certificates" data-group="certificates">Сертифікати</a>
         <a href="#sem5" data-group="sem5">5 семестр</a>
+        <a href="#contacts" data-group="contacts">Контакти</a>
       </nav>
     </div>
     <nav class="sub" id="subnav" aria-label="5 семестр" hidden>
@@ -221,6 +223,25 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
       </div>
     </section>
 
+    <!-- КОНТАКТИ -->
+    <section class="view" id="v-contacts" hidden>
+      <p class="eyebrow">Зв'язок</p>
+      <h1 class="page">Контакти</h1>
+      <p class="lead">Зв'язатися зі мною можна за телефоном або електронною поштою.</p>
+      <div class="panel">
+        <h2>Контактна інформація</h2>
+        <dl class="facts">
+          <div><dt>ПІБ</dt><dd>Пільов Костянтин Віталійович</dd></div>
+          <div><dt>Телефон</dt><dd class="m"><a href="tel:+380977768086">+380 97 776 80 86</a></dd></div>
+          <div><dt>Email</dt><dd class="m"><a href="mailto:ghjoiutq@gmail.com">ghjoiutq@gmail.com</a></dd></div>
+        </dl>
+        <div class="actions">
+          <a class="btn" href="tel:+380977768086">Зателефонувати</a>
+          <a class="btn ghost" href="mailto:ghjoiutq@gmail.com">Написати листа</a>
+        </div>
+      </div>
+    </section>
+
     <!-- СЕРТИФІКАТИ -->
     <section class="view" id="v-certificates" hidden>
       <p class="eyebrow">Сертифікати</p>
@@ -234,6 +255,33 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
               <tr><td><b>Cisco Networking Academy</b></td><td>Бейджі та сертифікати про завершення курсів</td><td><a href="https://www.netacad.com/profile?tab=badges" target="_blank" rel="noopener">Бейджі в профілі</a></td></tr>
               <tr><td><b>TryHackMe</b></td><td>Пройдені кімнати та навчальні шляхи</td><td><a href="https://tryhackme.com/p/ghjoiutqnmbs?roomsTab=completed-rooms" target="_blank" rel="noopener">Пройдені кімнати</a></td></tr>
               <tr><td><b>Hack The Box</b></td><td>Результати та активність учасника</td><td><a href="https://profile.hackthebox.com/" target="_blank" rel="noopener">Профіль HTB</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="section" id="cisco-certs">
+        <h2>Сертифікати Cisco</h2>
+        <p>Сертифікати про завершення курсів Cisco Networking Academy.</p>
+        <div class="tbl">
+          <table>
+            <thead><tr><th>№</th><th>Курс</th><th>Статус</th></tr></thead>
+            <tbody>
+              <tr><td>1</td><td><b>Computer Hardware Basics</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>2</td><td><b>Operating Systems Basics</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>3</td><td><b>Основи мереж</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>4</td><td><b>Мережеві пристрої та початкова конфігурація</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>5</td><td><b>Network Addressing and Basic Troubleshooting</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>6</td><td><b>Network Support and Security</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>7</td><td><b>Початок роботи з Cisco Packet Tracer</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>8</td><td><b>Exploring Networking with Cisco Packet Tracer</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>9</td><td><b>Вступ до IoT та цифрової трансформації</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>10</td><td><b>Exploring Internet of Things with Cisco Packet Tracer</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>11</td><td><b>Вступ до кібербезпеки</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>12</td><td><b>Ethical Hacker</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>13</td><td><b>Захист мережі</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>14</td><td><b>Управління загрозами у кібербезпеці</b></td><td><span class="ok">✓</span> Виконано</td></tr>
+              <tr><td>15</td><td><b>Безпека кінцевих вузлів</b></td><td><span class="ok">✓</span> Виконано</td></tr>
             </tbody>
           </table>
         </div>
@@ -319,7 +367,7 @@ footer { margin-top: 72px; padding-top: 20px; border-top: 1px solid var(--line);
 
 <script>
 (function () {
-  var views = ['home', 'certificates', 'sem5', 'tryhackme', 'hackthebox', 'cisco'];
+  var views = ['home', 'certificates', 'sem5', 'tryhackme', 'hackthebox', 'cisco', 'contacts'];
   var subViews = ['sem5', 'tryhackme', 'hackthebox', 'cisco'];
   var sub = document.getElementById('subnav');
   var rule = document.getElementById('rule');
